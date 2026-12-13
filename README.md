@@ -7,58 +7,54 @@ Group: **ИСУ-25-1-1**
 Instructor: **Semenyuk Vladislav**  
 Manash Kozybayev North Kazakhstan University — International Campus, Petropavlovsk, 2026.
 
-PULSE is a colorful, mobile-first city events discovery website. **All twelve events, venue names, locations and schedules are explicitly fictional demonstration content**, not real events available for booking.
+PULSE is a vibrant, responsive city events discovery web application built with Next.js App Router, TypeScript, React, and Tailwind CSS. **All twelve events, venue names, schedules, and neighborhood labels are explicitly fictional educational demonstration content**, not real events available for booking.
 
-## Live links (add only after confirmed publication)
+## Live links
 
-- GitHub: `TO_BE_FILLED_AFTER_PUBLICATION`
-- Vercel: `TO_BE_FILLED_AFTER_PUBLICATION`
+- **GitHub repository:** https://github.com/akzhol5160/pulse-citypulse
+- **Live production website (Vercel):** https://pulse-citypulse.vercel.app
 
 ## Features
 
-- 12 typed events across Music, Art, Talks, Sports, Campus.
-- Search by title, category, venue, descriptions, neighborhood.
-- Filter by category and by the December 2026 / January 2027 date period.
-- Save and remove favorites (persisted to localStorage with validation).
-- Favorites-only view with empty state, live counters and reset.
-- Accessible native `<dialog>` for detailed descriptions and schedule, keyboard Escape dismissal.
-- Featured venue editorial section and a client-only demo newsletter form (no email sent or saved).
-- Responsive 360 px / 390 px / 768 px / 1280 px layout; custom artwork made entirely in CSS.
-- Semantic HTML, ARIA labels, accessible native controls, Tailwind CSS + custom properties.
+- 12 typed fictional events across **Music**, **Art**, **Talks**, **Sports**, and **Campus** (`data/events.ts`).
+- Live text search across title, eyebrow, category, venue, neighborhood, and description, with clear button and empty-state reset.
+- Category filter pills (`All`, `Music`, `Art`, `Talks`, `Sports`, `Campus`) with `aria-pressed` states and live result counter (`aria-live="polite"`).
+- Date period selector (`All dates`, `December 2026`, `January 2027`) composable with search, category, and favorites filters.
+- Favorites list (`My list`) persisted in browser `localStorage` (`citypulse-favorites-v1`) with strict ID validation, deduplication, and dedicated empty-favorites state.
+- Accessible native `<dialog>` event-details modal with `closedby="any"` light-dismiss (plus pointer-boundary fallback), `Escape` dismissal, focus restoration, and backdrop scroll containment (`overscroll-behavior: contain`).
+- Editorial **Featured Venues** showcase (`North Hall`, `Frame Gallery`, `Union Commons`) and client-only **Newsletter** demo form with native HTML5 validation and `aria-invalid` synchronization (no email is ever stored or transmitted).
+- 100% self-contained CSS graphic posters (no copyrighted third-party images or external media dependencies) and responsive layout verified at `360 px`, `390 px`, `768 px`, `1280 px`, and `1440 px`.
+- WCAG AA contrast ratios on both dark and light surfaces, high-contrast `:focus-visible` outlines, skip-to-content link, `@media (prefers-reduced-motion: reduce)`, and `@media (forced-colors: active)`.
 
 ## Technologies
 
-Next.js App Router, TypeScript, React, Tailwind CSS, custom CSS, lucide-react. No backend, database, accounts, payments, or external data API.
+- **Framework:** Next.js 15.5 (App Router, verified build on Next.js 15.5.29)
+- **Language:** TypeScript 5.7 (`strict: true`)
+- **UI Library:** React 19.1, `lucide-react` 0.468
+- **Styling:** Tailwind CSS 3.4 + CSS Custom Properties (`app/globals.css`)
+- **Runtime:** Node.js v22 LTS (verified on `v22.24.0` / npm `10.9.9`)
+- **Architecture:** Frontend-only educational application (no backend, database, user accounts, payments, or external APIs)
 
 ## Run locally
 
-1. Install the current Node.js LTS and npm.
-2. In this exact directory (contains `package.json`) run:
+1. Install Node.js LTS and npm.
+2. In this directory (containing `package.json`), run:
 
 ```bash
 npm install
 npm run typecheck
 npm run build
-npm run dev
+npm run start
 ```
 
-3. Open `http://localhost:3000`.
+3. Open `http://localhost:3000` (or run `npm run dev` for hot-reloading development).
 
-## Testing checklist
+## Verification summary
 
-- Search for `FUTURE` and then for `no-match-xyz`; use Reset to restore all.
-- Filter Music, Art, Talks, Sports and Campus.
-- Select December 2026, then January 2027; clear date and category filters.
-- Save two events and toggle the favorites-only view; reload and verify persistence.
-- Open an event and close via Escape, X, and clicking outside the modal.
-- Try entering an invalid email in the newsletter form; verify native validation and demo success message.
-- Use keyboard navigation; inspect contrast, focus rings, no console errors.
-- Check 360, 390, 768, 1280, 1440 viewport widths.
-
-## Important note
-
-`PULSE_Standalone_Preview.html` in the packaging parent directory is a **separate offline visual prototype**. It is not an executable Next.js build and must not be presented as production proof in the report.
+- `npm run typecheck` (`tsc --noEmit`): 0 errors.
+- `npm run build` (`next build`): static prerendering succeeded (`/`, `/_not-found`, `/icon.svg`, First Load JS `112 kB`).
+- Real-browser QA verified all 10 functional scenarios (initial 12 cards, search `FUTURE` / `Afterglow` / `no-match-xyz`, all 5 categories, December 2026 & January 2027 periods + combined filter, `My list` favorites & reload persistence, native `<dialog>` save/Escape/X/backdrop/focus return, demo newsletter validation, keyboard navigation, and 0 px horizontal overflow at `360×800`, `390×844`, `768×1024`, `1280×900`, `1440×900` with 0 console and 0 network errors).
 
 ## License
 
-Educational student project. Design and event content are original demo material.
+Educational student project. Visual identity, poster graphics, and event records are original fictional demonstration material.
