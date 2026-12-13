@@ -36,9 +36,9 @@ export const events: CityEvent[] = [
 ];
 
 export const categoryEmoji: Record<EventCategory,string> = { Music:'♫', Art:'✳', Talks:'◈', Sports:'↗', Campus:'✦' };
-export function formatEventDate(date:string): string { return new Date(`${date}T12:00:00`).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+export function formatEventDate(date:string): string { return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}); }
 export function dateParts(date:string): {month:string;day:string;weekday:string} {
-  const d=new Date(`${date}T12:00:00`); return {
-    month:d.toLocaleDateString('en-GB',{month:'short'}).toUpperCase(),day:String(d.getDate()).padStart(2,'0'),weekday:d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()
+  const d=new Date(`${date}T12:00:00Z`); return {
+    month:d.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'}).toUpperCase(),day:String(d.getUTCDate()).padStart(2,'0'),weekday:d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}).toUpperCase()
   };
 }

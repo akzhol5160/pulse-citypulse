@@ -11,3 +11,4 @@ qa_evidence/
 preview/
 *.docx
 *.pdf
+*.tsbuildinfo
